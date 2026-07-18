@@ -22,6 +22,13 @@ start ClipboardEdit
 ## Installation
 Go to the [Releases](https://github.com/FireBlade211/ClipboardEdit/releases) page, download the latest ZIP file, extract it, and run `ClipboardEdit.exe`.
 
+### Install through WinGet
+You can now install **ClipboardEdit** through **WinGet**! To install through **WinGet**:
+
+```pwsh
+winget install FireBlade.ClipboardEdit
+```
+
 ## Help
 For more info, see the help file by clicking **Help** -> **Help Contents** in ClipboardEdit.
 
