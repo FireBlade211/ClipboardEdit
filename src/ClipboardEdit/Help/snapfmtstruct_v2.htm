@@ -1,0 +1,24 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<meta name="GENERATOR" content="Microsoft&reg; HTML Help Workshop 4.1">
+<Title>Clipboard Snapshot v2 file structure</Title>
+<LINK REL="STYLESHEET" TYPE="TEXT/CSS" HREF="style.css"></LINK>
+</HEAD>
+<BODY>
+<H1>File structure (v2)</H1>
+
+<P>The file starts with a header (<CODE>0x0F1B0A6D</CODE>) denoting that it is a clipboard snapshot file. After the header is the 4-byte (32-bit) version number, which is <CODE>0x20000000</CODE> for v2.</P>
+
+<P>Following the version number is the item count in the format table contained in the snapshot, also stored as a 4-byte integer.</P>
+
+<P>Afterwards is the actual format table. The format table is an array of items, where each item consists of a 4-byte unsigned format ID, another 4-byte integer representing the length of the format name, followed by the format name itself.</P>
+
+<P>Next is the count of clipboard formats in the snapshot, also stored as a 4-byte integer.</P>
+
+<P>Afterwards, the actual array of the formats is stored. Each format follows the structure of an unsigned 4-byte integer identifying the clipboard format, such as <CODE>CF_TEXT</CODE>, followed by the 4-byte length, and finally the actual data. This should be repeated for the amount specified in the count field earlier.</P>
+
+<P>Finally, at the end is the time and date the snapshot was taken, specified via a Windows <CODE>FILETIME</CODE> in the UTC time zone. This time is specified as an 8-byte (64-bit) integer of 100-nanosecond intervals since 00:00:00 UTC on January 1, 1601.</P>
+
+</BODY>
+</HTML>

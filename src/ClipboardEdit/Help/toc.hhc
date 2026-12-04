@@ -218,10 +218,30 @@
 		</OBJECT>
 	<UL>
 		<LI> <OBJECT type="text/sitemap">
-			<param name="Name" value="File format structure">
-			<param name="Local" value="snapfmtstruct.htm">
-			<param name="ImageNumber" value="8">
+			<param name="Name" value="Changelog">
 			</OBJECT>
+		<UL>
+			<LI> <OBJECT type="text/sitemap">
+				<param name="Name" value="Changes in v2">
+				<param name="Local" value="fmtlog\v2.htm">
+				<param name="ImageNumber" value="17">
+				</OBJECT>
+		</UL>
+		<LI> <OBJECT type="text/sitemap">
+			<param name="Name" value="File format structure">
+			</OBJECT>
+		<UL>
+			<LI> <OBJECT type="text/sitemap">
+				<param name="Name" value="v2">
+				<param name="Local" value="snapfmtstruct_v2.htm">
+				<param name="ImageNumber" value="8">
+				</OBJECT>
+			<LI> <OBJECT type="text/sitemap">
+				<param name="Name" value="v1">
+				<param name="Local" value="snapfmtstruct.htm">
+				<param name="ImageNumber" value="8">
+				</OBJECT>
+		</UL>
 	</UL>
 </UL>
 </BODY></HTML>
