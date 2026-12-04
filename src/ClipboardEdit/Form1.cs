@@ -705,6 +705,7 @@ namespace ClipboardEdit
             if (_docsView == null) return;
             if (listView1.SelectedItems.Count == 0) return;
 
+
             JsonDocInfo doc = _docData.FirstOrDefault(x =>
             x.Name.Equals(listView1.SelectedItems[0].Text, StringComparison.OrdinalIgnoreCase));
 
@@ -712,26 +713,17 @@ namespace ClipboardEdit
             {
                 _docsView.label1.Text = doc.Description;
 
-                if (string.IsNullOrEmpty(doc.AdditionalStructDocs))
+                if (!string.IsNullOrEmpty(doc.AdditionalStructDocs))
                 {
-                    _docsView.AllowNavigate = true;
+                    var md = PreprocessDocMarkdown(doc.AdditionalStructDocs);
+                    string html = Markdown.ToHtml(md,
+                        new MarkdownPipelineBuilder()
+                        .UsePipeTables()
+                        .UseGridTables()
+                        .Build());
 
-                    _docsView.webBrowser1.DocumentText = "<html></html>";
-                    _docsView.ResizeBrowser();
-
-                    _docsView.AllowNavigate = false;
-                    return;
-                }
-
-                var    md   = PreprocessDocMarkdown(doc.AdditionalStructDocs);
-                string html = Markdown.ToHtml(md,
-                    new MarkdownPipelineBuilder()
-                    .UsePipeTables()
-                    .UseGridTables()
-                    .Build());
-
-                html =
-                    $@"
+                    html =
+                        $@"
                     <html>
                     <head>
                     <meta http-equiv='X-UA-Compatible' content='IE=edge' />
@@ -758,13 +750,18 @@ namespace ClipboardEdit
                     </body>
                     </html>";
 
-                _docsView.AllowNavigate = true;
+                    _docsView.AllowNavigate = true;
+                    _docsView.webBrowser1.DocumentText = html;
 
-                _docsView.webBrowser1.DocumentText = html;
-                _docsView.ResizeBrowser();
-
-                _docsView.AllowNavigate = false;
+                    return;
+                }
             }
+
+            _docsView.AllowNavigate = true;
+            _docsView.webBrowser1.DocumentText = "<html></html>";
+
+            _docsView.label1.Text = string.Empty;
+
         }
 
         private void menuItem18_Click(object sender, EventArgs e)
