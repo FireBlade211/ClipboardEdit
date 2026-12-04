@@ -127,7 +127,6 @@
             this.menuItem2,
             this.menuItem10,
             this.menuItem3});
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem1, null);
             this.menuItem1.Text = "&File";
             this.menuItem1.Popup += new System.EventHandler(this.menuItem1_Popup);
             // 
@@ -135,8 +134,6 @@
             // 
             this.menuItem7.Index = 0;
             this.menuItem7.Shortcut = System.Windows.Forms.Shortcut.CtrlO;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem7, "Open a snapshot file to view the clipboard contents as they were at the time it w" +
-        "as created.");
             this.menuItem7.Text = "&Open snapshot...";
             this.menuItem7.Click += new System.EventHandler(this.menuItem7_Click);
             // 
@@ -144,7 +141,6 @@
             // 
             this.menuItem6.Index = 1;
             this.menuItem6.Shortcut = System.Windows.Forms.Shortcut.CtrlS;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem6, "Save a snapshot to save the current clipboard data to view later.");
             this.menuItem6.Text = "&Save snapshot...";
             this.menuItem6.Click += new System.EventHandler(this.menuItem6_Click);
             // 
@@ -157,7 +153,6 @@
             // 
             this.menuItem9.Enabled = false;
             this.menuItem9.Index = 3;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem9, "Close the current snapshot and return to the live clipboard view.");
             this.menuItem9.Text = "&Close snapshot";
             this.menuItem9.Click += new System.EventHandler(this.menuItem9_Click);
             // 
@@ -165,7 +160,6 @@
             // 
             this.menuItem4.Index = 4;
             this.menuItem4.Shortcut = System.Windows.Forms.Shortcut.F9;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem4, "Pause or resume checking for clipboard changes.");
             this.menuItem4.Text = "&Pause updates";
             this.menuItem4.Click += new System.EventHandler(this.menuItem4_Click);
             // 
@@ -177,21 +171,18 @@
             // menuItem2
             // 
             this.menuItem2.Index = 6;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem2, "View more information about ClipboardEdit.");
             this.menuItem2.Text = "&About ClipboardEdit...";
             this.menuItem2.Click += new System.EventHandler(this.menuItem2_Click);
             // 
             // menuItem10
             // 
             this.menuItem10.Index = 7;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem10, "Configure your ClipboardEdit preferences.");
             this.menuItem10.Text = "S&ettings...";
             this.menuItem10.Click += new System.EventHandler(this.menuItem10_Click);
             // 
             // menuItem3
             // 
             this.menuItem3.Index = 8;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem3, "Exit ClipboardEdit.");
             this.menuItem3.Text = "E&xit";
             this.menuItem3.Click += new System.EventHandler(this.menuItem3_Click);
             // 
@@ -211,7 +202,6 @@
             this.menuItem41,
             this.menuItem30,
             this.menuItem31});
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem11, null);
             this.menuItem11.Text = "&Edit";
             this.menuItem11.Popup += new System.EventHandler(this.menuItem11_Popup);
             // 
@@ -220,7 +210,6 @@
             this.menuItem21.Enabled = false;
             this.menuItem21.Index = 0;
             this.menuItem21.Shortcut = System.Windows.Forms.Shortcut.CtrlX;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem21, null);
             this.menuItem21.Text = "&Cut";
             this.menuItem21.Click += new System.EventHandler(this.menuItem21_Click);
             // 
@@ -229,7 +218,6 @@
             this.menuItem22.Enabled = false;
             this.menuItem22.Index = 1;
             this.menuItem22.Shortcut = System.Windows.Forms.Shortcut.CtrlC;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem22, null);
             this.menuItem22.Text = "C&opy";
             this.menuItem22.Click += new System.EventHandler(this.menuItem22_Click);
             // 
@@ -238,7 +226,6 @@
             this.menuItem28.Enabled = false;
             this.menuItem28.Index = 2;
             this.menuItem28.Shortcut = System.Windows.Forms.Shortcut.CtrlShiftC;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem28, null);
             this.menuItem28.Text = "Copy h&ex";
             this.menuItem28.Click += new System.EventHandler(this.menuItem28_Click);
             // 
@@ -247,7 +234,6 @@
             this.menuItem23.Enabled = false;
             this.menuItem23.Index = 3;
             this.menuItem23.Shortcut = System.Windows.Forms.Shortcut.CtrlV;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem23, null);
             this.menuItem23.Text = "&Paste";
             this.menuItem23.Click += new System.EventHandler(this.menuItem23_Click);
             // 
@@ -256,7 +242,6 @@
             this.menuItem24.Enabled = false;
             this.menuItem24.Index = 4;
             this.menuItem24.Shortcut = System.Windows.Forms.Shortcut.CtrlShiftV;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem24, null);
             this.menuItem24.Text = "Paste &hex data";
             this.menuItem24.Click += new System.EventHandler(this.menuItem24_Click);
             // 
@@ -269,7 +254,6 @@
             // 
             this.menuItem26.Index = 6;
             this.menuItem26.Shortcut = System.Windows.Forms.Shortcut.CtrlA;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem26, null);
             this.menuItem26.Text = "&Select all";
             this.menuItem26.Click += new System.EventHandler(this.menuItem26_Click);
             // 
@@ -277,7 +261,6 @@
             // 
             this.menuItem27.Index = 7;
             this.menuItem27.Shortcut = System.Windows.Forms.Shortcut.CtrlF;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem27, null);
             this.menuItem27.Text = "&Find";
             this.menuItem27.Click += new System.EventHandler(this.menuItem27_Click);
             // 
@@ -290,7 +273,6 @@
             // 
             this.menuItem41.Index = 9;
             this.menuItem41.Shortcut = System.Windows.Forms.Shortcut.F5;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem41, null);
             this.menuItem41.Text = "&Refresh";
             this.menuItem41.Click += new System.EventHandler(this.menuItem41_Click);
             // 
@@ -298,7 +280,6 @@
             // 
             this.menuItem30.Index = 10;
             this.menuItem30.Shortcut = System.Windows.Forms.Shortcut.CtrlD;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem30, null);
             this.menuItem30.Text = "&Show documentation...";
             this.menuItem30.Click += new System.EventHandler(this.menuItem37_Click);
             // 
@@ -307,7 +288,6 @@
             this.menuItem31.Enabled = false;
             this.menuItem31.Index = 11;
             this.menuItem31.Shortcut = System.Windows.Forms.Shortcut.F8;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem31, null);
             this.menuItem31.Text = "&Write changes";
             this.menuItem31.Click += new System.EventHandler(this.menuItem31_Click);
             // 
@@ -320,14 +300,12 @@
             this.menuItem34,
             this.menuItem35,
             this.menuItem36});
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem12, null);
             this.menuItem12.Text = "&View";
             // 
             // menuItem32
             // 
             this.menuItem32.Checked = true;
             this.menuItem32.Index = 0;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem32, null);
             this.menuItem32.Text = "&Format list";
             this.menuItem32.Click += new System.EventHandler(this.menuItem32_Click);
             // 
@@ -335,7 +313,6 @@
             // 
             this.menuItem33.Checked = true;
             this.menuItem33.Index = 1;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem33, null);
             this.menuItem33.Text = "&Property window";
             this.menuItem33.Click += new System.EventHandler(this.menuItem32_Click);
             // 
@@ -343,7 +320,6 @@
             // 
             this.menuItem34.Checked = true;
             this.menuItem34.Index = 2;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem34, null);
             this.menuItem34.Text = "&Hex view";
             this.menuItem34.Click += new System.EventHandler(this.menuItem32_Click);
             // 
@@ -351,7 +327,6 @@
             // 
             this.menuItem35.Checked = true;
             this.menuItem35.Index = 3;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem35, null);
             this.menuItem35.Text = "&Toolbar";
             this.menuItem35.Click += new System.EventHandler(this.menuItem32_Click);
             // 
@@ -359,7 +334,6 @@
             // 
             this.menuItem36.Checked = true;
             this.menuItem36.Index = 4;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem36, null);
             this.menuItem36.Text = "&Status bar";
             this.menuItem36.Click += new System.EventHandler(this.menuItem32_Click);
             // 
@@ -372,13 +346,11 @@
             this.menuItem38,
             this.menuItem40,
             this.menuItem16});
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem14, null);
             this.menuItem14.Text = "&Format";
             // 
             // menuItem15
             // 
             this.menuItem15.Index = 0;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem15, null);
             this.menuItem15.Text = "&View registered formats...";
             this.menuItem15.Click += new System.EventHandler(this.menuItem15_Click);
             // 
@@ -386,7 +358,6 @@
             // 
             this.menuItem37.Index = 1;
             this.menuItem37.Shortcut = System.Windows.Forms.Shortcut.CtrlD;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem37, null);
             this.menuItem37.Text = "&Show documentation...";
             this.menuItem37.Click += new System.EventHandler(this.menuItem37_Click);
             // 
@@ -400,14 +371,12 @@
             this.menuItem40.Enabled = false;
             this.menuItem40.Index = 3;
             this.menuItem40.Shortcut = System.Windows.Forms.Shortcut.F8;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem40, null);
             this.menuItem40.Text = "&Write changes";
             this.menuItem40.Click += new System.EventHandler(this.menuItem31_Click);
             // 
             // menuItem16
             // 
             this.menuItem16.Index = 4;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem16, null);
             this.menuItem16.Text = "&Fill formats (!)";
             this.menuItem16.Click += new System.EventHandler(this.menuItem16_Click);
             // 
@@ -420,21 +389,18 @@
             this.menuItem19,
             this.menuItem17,
             this.menuItem18});
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem13, null);
             this.menuItem13.Text = "&Help";
             // 
             // menuItem20
             // 
             this.menuItem20.Index = 0;
             this.menuItem20.Shortcut = System.Windows.Forms.Shortcut.F1;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem20, null);
             this.menuItem20.Text = "&Help Contents";
             this.menuItem20.Click += new System.EventHandler(this.menuItem20_Click);
             // 
             // menuItem39
             // 
             this.menuItem39.Index = 1;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem39, null);
             this.menuItem39.Text = "&Update documentation...";
             this.menuItem39.Click += new System.EventHandler(this.menuItem39_Click);
             // 
@@ -446,14 +412,12 @@
             // menuItem17
             // 
             this.menuItem17.Index = 3;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem17, null);
             this.menuItem17.Text = "&About ClipboardEdit...";
             this.menuItem17.Click += new System.EventHandler(this.menuItem2_Click);
             // 
             // menuItem18
             // 
             this.menuItem18.Index = 4;
-            this.menuStatusDescriptionManager1.SetStatusDescription(this.menuItem18, null);
             this.menuItem18.Text = "&ClipboardEdit GitHub...";
             this.menuItem18.Click += new System.EventHandler(this.menuItem18_Click);
             // 

@@ -300,6 +300,12 @@ namespace ClipboardEdit
 
                 if (result == SavePromptResult.Save)
                     _byteProvider.ApplyChanges();
+                else if (result == SavePromptResult.Ignore)
+                {
+                    toolBarButton9.Enabled = false;
+                    menuItem31.Enabled = false;
+                    menuItem40.Enabled = false;
+                }
                 else if (result == SavePromptResult.None)
                     return;
             }
