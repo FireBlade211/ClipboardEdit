@@ -14,6 +14,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.System.Com;
@@ -770,10 +771,12 @@ namespace ClipboardEdit
         private void WriteSnapshot(BinaryWriter writer)
         {
             writer.Write(SnapshotFormatMagic);  // magic
-            writer.Write(0x10000000U);          // version
+            writer.Write(0x20000000U);          // version
             
             if (PInvoke.OpenClipboard(new HWND(Handle)))
             {
+                Dictionary<uint, string> formatTable = new Dictionary<uint, string>();
+
                 uint format = 0;
                 List<(uint format, byte[] data)> formatData = new List<(uint format, byte[] data)>();
 
@@ -782,6 +785,24 @@ namespace ClipboardEdit
                     byte[] data = ClipboardHelper.GetData(format);
 
                     formatData.Add((format, data));
+
+                    if (format >= 0xC000)
+                    {
+                        Span<char> nameBuf = stackalloc char[256];
+
+                        int len = PInvoke.GetClipboardFormatName(format, nameBuf);
+
+                        if (len > 0)
+                            formatTable[format] = nameBuf.Slice(0, len).ToString();
+                    }
+                }
+
+                writer.Write(formatTable.Count);
+
+                foreach (var fmt in formatTable)
+                {
+                    writer.Write(fmt.Key);
+                    writer.Write(fmt.Value);
                 }
 
                 writer.Write(formatData.Count); // count
@@ -802,8 +823,11 @@ namespace ClipboardEdit
         private struct SnapShotInfo
         {
             public uint Version { get; set; }
+            public Dictionary<uint, string> FormatNameTable { get; set; } = new Dictionary<uint, string>();
             public List<(uint format, byte[] data)> Formats { get; set; }
             public DateTime DateTaken { get; set; }
+
+            public SnapShotInfo() { }
         }
 
         private SnapShotInfo? ReadSnapshot(BinaryReader reader)
@@ -824,6 +848,7 @@ namespace ClipboardEdit
                 {
                     // Version 1
                     case 0x10000000:
+                    {
                         int count = reader.ReadInt32();
                         
                         for (int i = 0; i < count; i++)
@@ -839,6 +864,38 @@ namespace ClipboardEdit
                         info.DateTaken = DateTime.FromFileTimeUtc(fileTime);
 
                         break;
+                    }
+
+                    // Version 2
+                    case 0x20000000:
+                    {
+                        int tableCount = reader.ReadInt32();
+
+                        for (int i = 0; i < tableCount; i++)
+                        {
+                            uint id = reader.ReadUInt32();
+                            string name = reader.ReadString();
+
+                            info.FormatNameTable[id] = name;
+                        }
+
+                        int count = reader.ReadInt32();
+
+                        for (int i = 0; i < count; i++)
+                        {
+                            uint format = reader.ReadUInt32();
+                            int length = reader.ReadInt32();
+                            byte[] data = reader.ReadBytes(length);
+
+                            formats.Add((format, data));
+                        }
+
+                        long fileTime = reader.ReadInt64();
+                        info.DateTaken = DateTime.FromFileTimeUtc(fileTime);
+
+
+                        break;
+                    }
                 }
 
                 info.Formats = formats;
@@ -863,11 +920,9 @@ namespace ClipboardEdit
                     if (saveFileDialog1.FilterIndex == 2)
                     {
                         using (GZipStream gzip = new GZipStream(stream, Settings.Default.SnapshotCompressionLevel))
+                        using (BinaryWriter writer = new BinaryWriter(gzip))
                         {
-                            using (BinaryWriter writer = new BinaryWriter(gzip))
-                            {
-                                WriteSnapshot(writer);
-                            }
+                            WriteSnapshot(writer);
                         }
                     }
                     else
@@ -930,6 +985,7 @@ namespace ClipboardEdit
                 switch (info.Value.Version)
                 {
                     case 0x10000000:
+                    case 0x20000000:
                         listView1.BeginUpdate();
                         listView1.Items.Clear();
 
@@ -939,13 +995,16 @@ namespace ClipboardEdit
 
                             if (format.format >= 0xC000)
                             {
-                                Span<char> nameBuf = stackalloc char[256];
+                                if (!(info.Value.Version >= 0x20000000 && info.Value.FormatNameTable.TryGetValue(format.format, out name)))
+                                {
+                                    Span<char> nameBuf = stackalloc char[256];
 
-                                int len = PInvoke.GetClipboardFormatName(format.format, nameBuf);
+                                    int len = PInvoke.GetClipboardFormatName(format.format, nameBuf);
 
-                                name = len > 0
-                                    ? nameBuf.Slice(0, len).ToString()
-                                    : $"CF_{format.format}";
+                                    name = len > 0
+                                        ? nameBuf.Slice(0, len).ToString()
+                                        : $"CF_{format.format}";
+                                }
                             }
                             else
                             {
@@ -992,16 +1051,16 @@ namespace ClipboardEdit
                                 },
                                 Text = name,
                                 SubItems =
+                                {
+                                    new ListViewItem.ListViewSubItem
                                     {
-                                        new ListViewItem.ListViewSubItem
-                                        {
-                                            Text = $"ID: {format.format}"
-                                        },
-                                        new ListViewItem.ListViewSubItem
-                                        {
-                                            Text = type
-                                        }
+                                        Text = $"ID: {format.format}"
+                                    },
+                                    new ListViewItem.ListViewSubItem
+                                    {
+                                        Text = type
                                     }
+                                }
                             });
                         }
 
