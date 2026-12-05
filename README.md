@@ -27,6 +27,9 @@ Go to the [Releases](https://github.com/FireBlade211/ClipboardEdit/releases) pag
 ### Install through WinGet
 ![WinGet](https://img.shields.io/winget/v/FireBlade.ClipboardEdit?label=WinGet)
 
+> [!NOTE]
+> v1.1 is not coming to WinGet because [i have no idea how to fix this](https://github.com/microsoft/winget-pkgs/pull/497882)
+
 You can now install **ClipboardEdit** through **WinGet**! To install through **WinGet**:
 
 ```pwsh
